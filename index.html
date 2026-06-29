@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khu Vườn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+}
+
+#garden{
+position:relative;
+width:100vw;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#79d7ff 0%,#bdefff 65%,#6fd05c 65%,#4caf50 100%);
+transition:1s;
+}
+
+/*======================
+NÚT
+======================*/
+
+#nightBtn{
+position:absolute;
+right:20px;
+top:20px;
+padding:12px 20px;
+border:none;
+border-radius:30px;
+background:#2f2f2f;
+color:white;
+font-size:18px;
+cursor:pointer;
+z-index:1000;
+transition:.3s;
+}
+
+#nightBtn:hover{
+transform:scale(1.08);
+}
+
+/*======================
+MẶT TRỜI - MẶT TRĂNG
+======================*/
+
+#sun,#moon{
+position:absolute;
+top:45px;
+right:70px;
+font-size:70px;
+transition:1s;
+z-index:5;
+}
+
+#moon{
+display:none;
+}
+
+/*======================
+MÂY
+======================*/
+
+.cloud{
+position:absolute;
+font-size:60px;
+animation:cloudMove linear infinite;
+}
+
+@keyframes cloudMove{
+
+0%{
+left:-200px;
+}
+
+100%{
+left:110%;
+}
+
+}
+
+/*======================
+SAO
+======================*/
+
+.star{
+position:absolute;
+font-size:14px;
+color:white;
+display:none;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+from{
+opacity:.2;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+/*======================
+CÂY
+======================*/
+
+.tree{
+position:absolute;
+bottom:90px;
+font-size:75px;
+z-index:10;
+}
+
+#tree1{
+left:8%;
+}
+
+#tree2{
+right:8%;
+}
+
+/*======================
+NHÀ
+======================*/
+
+#house{
+position:absolute;
+bottom:90px;
+left:50%;
+transform:translateX(-50%);
+font-size:95px;
+z-index:10;
+}
+
+/*======================
+CỎ
+======================*/
+
+#grass{
+position:absolute;
+bottom:0;
+width:100%;
+height:120px;
+background:#43a63d;
+transition:1s;
+}
+
+/*======================
+ĐOM ĐÓM
+======================*/
+
+.firefly{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#fff799;
+box-shadow:
+0 0 6px yellow,
+0 0 14px gold,
+0 0 25px #fff176;
+display:none;
+animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+
+from{
+opacity:.25;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1.4);
+}
+
+}</style>
+</head>
+
+<body>
+
+<div id="garden">
+
+<button id="nightBtn">🌙 ĐÊM</button>
+
+<!-- Mặt trời / Mặt trăng -->
+<div id="sun">☀️</div>
+<div id="moon">🌙</div>
+
+<!-- Mây -->
+<div class="cloud"
+style="
+top:60px;
+font-size:60px;
+animation-duration:35s;
+animation-delay:-5s;
+">
+☁️
+</div>
+
+<div class="cloud"
+style="
+top:130px;
+font-size:55px;
+animation-duration:42s;
+animation-delay:-15s;
+">
+☁️
+</div>
+
+<div class="cloud"
+style="
+top:210px;
+font-size:65px;
+animation-duration:38s;
+animation-delay:-25s;
+">
+☁️
+</div>
+
+<div class="cloud"
+style="
+top:100px;
+font-size:50px;
+animation-duration:30s;
+animation-delay:-8s;
+">
+☁️
+</div>
+
+<!-- Cây -->
+<div id="tree1" class="tree">🌳</div>
+<div id="tree2" class="tree">🌳</div>
+
+<!-- Nhà -->
+<div id="house">🏡</div>
+
+<!-- Sao -->
+<div class="star" style="top:70px;left:12%;">⭐</div>
+<div class="star" style="top:110px;left:24%;">⭐</div>
+<div class="star" style="top:80px;left:38%;">⭐</div>
+<div class="star" style="top:150px;left:52%;">⭐</div>
+<div class="star" style="top:60px;left:67%;">⭐</div>
+<div class="star" style="top:120px;left:82%;">⭐</div>
+<div class="star" style="top:180px;left:90%;">⭐</div>
+
+<!-- Cỏ -->
+<div id="grass"></div>
+
+<script>const garden = document.getElementById("garden");
+const sun = document.getElementById("sun");
+const moon = document.getElementById("moon");
+const grass = document.getElementById("grass");
+const btn = document.getElementById("nightBtn");
+
+const stars = document.querySelectorAll(".star");
+
+let isNight = false;
+let fireflies = [];
+
+/* Tạo đom đóm */
+function createFireflies(){
+
+    removeFireflies();
+
+    const amount = 10 + Math.floor(Math.random()*11); //10-20 con
+
+    for(let i=0;i<amount;i++){
+
+        const f=document.createElement("div");
+        f.className="firefly";
+
+        f.style.display="block";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=(120+Math.random()*380)+"px";
+
+        const size=6+Math.random()*5;
+
+        f.style.width=size+"px";
+        f.style.height=size+"px";
+
+        garden.appendChild(f);
+
+        fireflies.push({
+            el:f,
+            x:parseFloat(f.style.left),
+            y:parseFloat(f.style.top),
+            dx:(Math.random()-0.5)*1.5,
+            dy:(Math.random()-0.5)*1.5
+        });
+
+    }
+
+}
+
+function removeFireflies(){
+
+    fireflies.forEach(f=>f.el.remove());
+    fireflies=[];
+
+}
+
+/* Đom đóm bay */
+function animateFireflies(){
+
+    fireflies.forEach(f=>{
+
+        f.x+=f.dx;
+        f.y+=f.dy;
+
+        if(f.x<0||f.x>window.innerWidth){
+            f.dx*=-1;
+        }
+
+        if(f.y<60||f.y>window.innerHeight-120){
+            f.dy*=-1;
+        }
+
+        f.el.style.left=f.x+"px";
+        f.el.style.top=f.y+"px";
+
+    });
+
+    requestAnimationFrame(animateFireflies);
+
+}
+
+animateFireflies();
+
+/* Chuyển ngày đêm */
+
+btn.onclick=function(){
+
+    isNight=!isNight;
+
+    if(isNight){
+
+        garden.style.background=
+        "linear-gradient(#06152f 0%,#10284b 65%,#315c30 65%,#24501f 100%)";
+
+        grass.style.background="#24501f";
+
+        sun.style.display="none";
+        moon.style.display="block";
+
+        stars.forEach(s=>{
+            s.style.display="block";
+        });
+
+        createFireflies();
+
+        btn.innerHTML="☀️ NGÀY";
+
+    }else{
+
+        garden.style.background=
+        "linear-gradient(#79d7ff 0%,#bdefff 65%,#6fd05c 65%,#4caf50 100%)";
+
+        grass.style.background="#43a63d";
+
+        sun.style.display="block";
+        moon.style.display="none";
+
+        stars.forEach(s=>{
+            s.style.display="none";
+        });
+
+        removeFireflies();
+
+        btn.innerHTML="🌙 ĐÊM";
+
+    }
+
+}
+
+</script>
+
+</div>
+
+</body>
+</html>
